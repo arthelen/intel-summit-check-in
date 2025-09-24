@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Intel Sustainability Summit Check-In</title>
+
+    <!-- Font Awesome (icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+    <link rel="stylesheet" href="style.css"/>
+  </head>
+  <body>
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-content">
+        <img src="img/intel-logo.svg" alt="Intel Logo" class="intel-logo"/>
+        <h1>Team Sustainability Summit</h1>
+        <div class="hero-divider"></div>
+        <p><i class="fas fa-leaf" aria-hidden="true"></i> Check-in system for sustainability event attendees</p>
+      </div>
+    </header>
+
+    <!-- Attendance tracker -->
+    <section class="attendance-tracker" aria-live="polite">
+      <div class="attendance-header">
+        <i class="fas fa-users" aria-hidden="true"></i>
+        Attendance: <span id="attendeeCount">0</span>/<span id="maxCount">50</span>
+      </div>
+      <div class="progress-container" role="progressbar" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+    </section>
+
+    <main class="container">
+      <!-- Personalized greeting -->
+      <p id="greeting" role="status" aria-live="polite"></p>
+
+      <!-- Check-in form -->
+      <form id="checkInForm" class="check-in" autocomplete="off">
+        <label for="attendeeName" class="form-label">Attendee Check-In</label>
+
+        <div class="form-group">
+          <div class="input-wrapper">
+            <input id="attendeeName" name="attendeeName" type="text" placeholder="Enter name..." required/>
+            <select id="teamSelect" name="team" required>
+              <option value="" disabled selected>Select Team...</option>
+              <option value="water">Team Water Wise</option>
+              <option value="zero">Team Net Zero</option>
+              <option value="power">Team Renewables</option>
+            </select>
+          </div>
+
+          <button id="checkInBtn" type="submit">
+            <i class="fas fa-user-check" aria-hidden="true"></i>
+            Check In
+          </button>
+        </div>
+      </form>
+
+      <!-- Team stats -->
+      <section class="team-stats">
+        <h3>Team Attendance</h3>
+        <div class="teams-grid" id="teamGrid">
+          <article class="team-card water" aria-label="Team Water Wise">
+            <span class="team-name">🌊 Team Water Wise</span>
+            <span class="team-count" id="waterCount">0</span>
+          </article>
+          <article class="team-card zero" aria-label="Team Net Zero">
+            <span class="team-name">🌿 Team Net Zero</span>
+            <span class="team-count" id="zeroCount">0</span>
+          </article>
+          <article class="team-card power" aria-label="Team Renewables">
+            <span class="team-name">⚡ Team Renewables</span>
+            <span class="team-count" id="powerCount">0</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- LevelUp: Attendee List -->
+      <section class="attendee-list-wrap">
+        <div class="list-header">
+          <h3>Attendee List</h3>
+          <div class="list-actions">
+            <button type="button" id="clearAllBtn" class="ghost-btn">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset
+            </button>
+          </div>
+        </div>
+        <ul id="attendeeList" class="attendee-list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      &copy; <span id="year"></span> Intel •
+      <a class="footer-link" href="https://www.intel.com/content/www/us/en/corporate-responsibility/2030-goals.html">Sustainability Goals</a>
+    </footer>
+
+    <!-- Celebration Modal (LevelUp) -->
+    <div id="celebrateModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal-content">
+        <button class="modal-close" id="closeModal" aria-label="Close celebration">&times;</button>
+        <h2 id="celebrateTitle">Goal Reached!</h2>
+        <p id="celebrateText">Congrats! The attendance goal was reached.</p>
+        <div class="winner-badges" id="winnerBadges"></div>
+      </div>
+      <!-- confetti-ish background -->
+      <div class="confetti"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
